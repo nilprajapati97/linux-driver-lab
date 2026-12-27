@@ -1,0 +1,10 @@
+SUMMARY = "Lab pulse counter and sensor modules"
+LICENSE = "GPL-2.0-only"
+LIC_FILES_CHKSUM = "file://pulse.c;beginline=1;endline=1;md5=fcab174c20ea2e2bc0be64b493708266"
+inherit module
+FILESEXTRAPATHS:prepend := "${THISDIR}/../../../:"
+SRC_URI = "file://Makefile file://lab.h file://pulse.c file://thermometer.c file://edges.c"
+S = "${WORKDIR}"
+EXTRA_OEMAKE += "KDIR=${STAGING_KERNEL_DIR}"
+MAKE_TARGETS = "modules"
+KERNEL_MODULE_AUTOLOAD += "pulse"

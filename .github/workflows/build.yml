@@ -1,0 +1,17 @@
+name: Driver build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make test
+      - name: Build modules against Ubuntu generic kernel headers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y linux-headers-generic
+          make modules KDIR="$(find /usr/src -name 'linux-headers-*-generic' -type d | sort -V | tail -1)"
